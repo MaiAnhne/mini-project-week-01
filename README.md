@@ -1,26 +1,23 @@
-# Tuần 01 – API và JWT
+# Tuần 01 – Xây dựng API xác thực bằng FastAPI và JWT
 
-Đăng ký, đăng nhập và quản lý phiên bằng FastAPI.
+Ứng dụng cho phép đăng ký, đăng nhập, cập nhật hồ sơ và thu hồi token. Quản trị viên có thể xem danh sách tài khoản và thay đổi vai trò.
 
-Mốc gốc `9f03e115bca32413599bb156aa05a647ee808f0d`. Xem [hướng dẫn chi tiết](src/README.md).
+## Chạy bằng PowerShell
 
-## Chạy trong PowerShell
-
-Từ thư mục tuần, tạo cấu hình riêng rồi thay các giá trị mẫu trong `src/.env` trước khi chạy.
+Từ thư mục tuần 1, tạo môi trường Python riêng và cài các thư viện.
 
 ```powershell
 cd src
+python -m venv .venv
+./.venv/Scripts/python -m pip install -r requirements.txt
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Dùng môi trường Python riêng cho mỗi tuần.
+Trong `.env`, đặt khóa ký JWT `SECRET_KEY` và mật khẩu quản trị `DEFAULT_ADMIN_PASSWORD`. Giữ cấu hình SQLite nếu chạy thử trên máy. Không chia sẻ tệp này.
 
 ```powershell
-python -m venv .venv
-./.venv/Scripts/Activate.ps1
-python -m pip install -r requirements.txt
-python -m pytest -q
-python -m uvicorn main:app --reload
+./.venv/Scripts/python -m pytest -q
+./.venv/Scripts/python -m uvicorn main:app --reload
 ```
 
-Mở [ứng dụng](http://localhost:8000/docs).
+Mở [Swagger](http://127.0.0.1:8000/docs), thử `GET /ping` rồi thực hiện [quy trình kiểm tra đăng nhập](src/README.md).

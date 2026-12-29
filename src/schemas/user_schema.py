@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
-class UserRegister(BaseModel): #Body của /register
+class UserRegister(BaseModel):  # Dữ liệu đăng ký tài khoản
     username: str = Field(..., min_length=3, max_length=50, examples=["johndoe"])
     email: EmailStr = Field(..., examples=["johndoe@example.com"])
     password: str = Field(..., min_length=6, max_length=128, examples=["Secret@123"])
@@ -21,7 +21,7 @@ class UserRegister(BaseModel): #Body của /register
         return cleaned
 
 
-class UserLogin(BaseModel): #BOdy của /login
+class UserLogin(BaseModel):  # Dữ liệu đăng nhập
     username: str = Field(..., min_length=1, examples=["johndoe"])
     password: str = Field(..., min_length=1, examples=["Secret@123"])
 
